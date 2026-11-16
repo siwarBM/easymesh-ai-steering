@@ -8,6 +8,8 @@ mininet-wifi-env/
 # Data files (often too large for git)
 data/*.csv
 data/*.json
+data/*.log
+data/*.iperf
 
 # OS files
 .DS_Store
