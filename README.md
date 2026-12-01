@@ -9,8 +9,8 @@ Replace fixed-threshold client steering (RSSI-based) with a machine learning mod
 | Phase | What | State |
 |---|---|---|
 | 1 | Simulator + RSSI-threshold baseline (Mininet-WiFi) | ✅ Done |
-| 2 | Data generator: many scenarios → per-second CSV features | ⏳ Next |
-| 3 | Train a first steering model | — |
+| 2 | Data generator: many scenarios → per-second CSV features | ✅ Done |
+| 3 | Train a first steering model | 🚧 First results |
 | 4 | Let the model steer in simulation, compare against the baseline | — |
 
 ## Structure

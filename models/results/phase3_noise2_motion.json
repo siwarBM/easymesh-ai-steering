@@ -1,0 +1,114 @@
+{
+  "task": "choose the AP that is strongest 3 s later",
+  "evaluation": "leave-one-session-out",
+  "sessions": [
+    "s0001",
+    "s0002",
+    "s0003",
+    "s0004",
+    "s0005",
+    "s0006"
+  ],
+  "rows": 1782,
+  "noise_db": 2.0,
+  "with_motion": true,
+  "features": [
+    "rssi_ap1",
+    "rssi_ap2",
+    "gap",
+    "gap_d1",
+    "gap_d3",
+    "gap_ma3",
+    "on_ap2",
+    "rssi_link",
+    "tx_bitrate_mbps",
+    "clients_gap",
+    "throughput_prev",
+    "x",
+    "y",
+    "speed_mps",
+    "vx"
+  ],
+  "results": {
+    "baseline": {
+      "accuracy": 0.892,
+      "accuracy_near": 0.395,
+      "crossovers": 24,
+      "lag_s_median": 6.0,
+      "lag_s_mean": 4.45,
+      "missed": 2,
+      "switches_per_x": 0.79
+    },
+    "greedy": {
+      "accuracy": 0.953,
+      "accuracy_near": 0.72,
+      "crossovers": 24,
+      "lag_s_median": 1.0,
+      "lag_s_mean": 0.5,
+      "missed": 0,
+      "switches_per_x": 2.96
+    },
+    "logreg": {
+      "accuracy": 0.98,
+      "accuracy_near": 0.882,
+      "crossovers": 24,
+      "lag_s_median": -3.0,
+      "lag_s_mean": -2.92,
+      "missed": 0,
+      "switches_per_x": 1.08
+    },
+    "forest": {
+      "accuracy": 0.969,
+      "accuracy_near": 0.818,
+      "crossovers": 24,
+      "lag_s_median": -1.0,
+      "lag_s_mean": -1.5,
+      "missed": 0,
+      "switches_per_x": 1.88
+    },
+    "greedy+hold": {
+      "accuracy": 0.939,
+      "accuracy_near": 0.635,
+      "crossovers": 24,
+      "lag_s_median": 1.5,
+      "lag_s_mean": 0.67,
+      "missed": 0,
+      "switches_per_x": 1.21
+    },
+    "logreg+hold": {
+      "accuracy": 0.977,
+      "accuracy_near": 0.861,
+      "crossovers": 24,
+      "lag_s_median": -2.0,
+      "lag_s_mean": -2.0,
+      "missed": 0,
+      "switches_per_x": 1.08
+    },
+    "forest+hold": {
+      "accuracy": 0.957,
+      "accuracy_near": 0.743,
+      "crossovers": 24,
+      "lag_s_median": 0.0,
+      "lag_s_mean": -0.92,
+      "missed": 0,
+      "switches_per_x": 1.04
+    }
+  },
+  "forest_importance": {
+    "gap": 0.2404,
+    "x": 0.1859,
+    "gap_ma3": 0.176,
+    "rssi_ap2": 0.1302,
+    "rssi_ap1": 0.1259,
+    "on_ap2": 0.0563,
+    "vx": 0.0291,
+    "rssi_link": 0.0141,
+    "speed_mps": 0.0114,
+    "throughput_prev": 0.0093,
+    "y": 0.007,
+    "gap_d3": 0.0058,
+    "clients_gap": 0.0046,
+    "gap_d1": 0.004,
+    "tx_bitrate_mbps": 0.0
+  }
+}

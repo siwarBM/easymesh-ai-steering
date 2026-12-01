@@ -1,0 +1,5 @@
+# Python packages for models/ (install into ~/mininet-wifi-env).
+# Mininet-WiFi itself is installed separately; see README.
+pandas>=3.1
+scikit-learn>=1.9
+numpy>=2.5

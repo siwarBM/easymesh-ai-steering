@@ -1,0 +1,106 @@
+{
+  "task": "choose the AP that is strongest 3 s later",
+  "evaluation": "leave-one-session-out",
+  "sessions": [
+    "s0001",
+    "s0002",
+    "s0003",
+    "s0004",
+    "s0005",
+    "s0006"
+  ],
+  "rows": 1782,
+  "noise_db": 0.0,
+  "with_motion": false,
+  "features": [
+    "rssi_ap1",
+    "rssi_ap2",
+    "gap",
+    "gap_d1",
+    "gap_d3",
+    "gap_ma3",
+    "on_ap2",
+    "rssi_link",
+    "tx_bitrate_mbps",
+    "clients_gap",
+    "throughput_prev"
+  ],
+  "results": {
+    "baseline": {
+      "accuracy": 0.892,
+      "accuracy_near": 0.395,
+      "crossovers": 24,
+      "lag_s_median": 6.0,
+      "lag_s_mean": 4.45,
+      "missed": 2,
+      "switches_per_x": 0.79
+    },
+    "greedy": {
+      "accuracy": 0.959,
+      "accuracy_near": 0.753,
+      "crossovers": 24,
+      "lag_s_median": 0.0,
+      "lag_s_mean": -0.67,
+      "missed": 0,
+      "switches_per_x": 1.04
+    },
+    "logreg": {
+      "accuracy": 0.984,
+      "accuracy_near": 0.902,
+      "crossovers": 24,
+      "lag_s_median": -2.0,
+      "lag_s_mean": -2.08,
+      "missed": 0,
+      "switches_per_x": 1.79
+    },
+    "forest": {
+      "accuracy": 0.981,
+      "accuracy_near": 0.895,
+      "crossovers": 24,
+      "lag_s_median": -2.0,
+      "lag_s_mean": -2.58,
+      "missed": 0,
+      "switches_per_x": 1.38
+    },
+    "greedy+hold": {
+      "accuracy": 0.946,
+      "accuracy_near": 0.676,
+      "crossovers": 24,
+      "lag_s_median": 1.0,
+      "lag_s_mean": 0.25,
+      "missed": 0,
+      "switches_per_x": 1.04
+    },
+    "logreg+hold": {
+      "accuracy": 0.969,
+      "accuracy_near": 0.814,
+      "crossovers": 24,
+      "lag_s_median": -1.0,
+      "lag_s_mean": -1.12,
+      "missed": 0,
+      "switches_per_x": 1.04
+    },
+    "forest+hold": {
+      "accuracy": 0.97,
+      "accuracy_near": 0.824,
+      "crossovers": 24,
+      "lag_s_median": -1.0,
+      "lag_s_mean": -2.08,
+      "missed": 0,
+      "switches_per_x": 1.04
+    }
+  },
+  "forest_importance": {
+    "gap": 0.3269,
+    "gap_ma3": 0.1902,
+    "rssi_ap1": 0.1893,
+    "rssi_ap2": 0.1553,
+    "on_ap2": 0.072,
+    "gap_d3": 0.0296,
+    "gap_d1": 0.0134,
+    "rssi_link": 0.0118,
+    "throughput_prev": 0.0069,
+    "clients_gap": 0.0046,
+    "tx_bitrate_mbps": 0.0
+  }
+}
