@@ -475,11 +475,15 @@ function renderChart() {
   const W = Math.max(320, box.clientWidth);
   const narrow = W < 560;
   const H = narrow ? 300 : 360;
-  const m = { l: 44, r: narrow ? 14 : 96, t: 14, b: 34 };
+  const m = { l: 44, r: narrow ? 14 : 96, t: 26, b: 34 };
   const A = runById(state.a), B = runById(state.b);
   const tMax = Math.max(...A.rows.map(s => s.t), ...B.rows.map(s => s.t), 1);
   const sx = t => m.l + (t / tMax) * (W - m.l - m.r);
-  const sy = v => m.t + ((Y_MAX - v) / (Y_MAX - Y_MIN)) * (H - m.t - m.b);
+  // top of the scale grows to fit the strongest sample (next to an AP sta1 can reach -4 dBm)
+  const peak = Math.max(Y_MAX, ...[...A.rows, ...B.rows].map(s => s.rssi ?? -Infinity));
+  const yTop = Math.min(0, Math.ceil(peak / 10) * 10);
+  const sy = v => m.t + ((yTop - v) / (yTop - Y_MIN)) * (H - m.t - m.b);
+  const ends = [];  // right-edge labels, de-overlapped before drawing
   geom = { W, H, m, sx, sy, tMax };
   let g = "";
 
@@ -505,27 +509,26 @@ function renderChart() {
   }
 
   // grid + axes
-  for (let v = Y_MIN; v <= Y_MAX; v += 10) {
+  for (let v = Y_MIN; v <= yTop; v += 10) {
     g += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--grid)" stroke-width="1"/>`;
     g += `<text x="${m.l - 8}" y="${sy(v) + 4}" text-anchor="end">${dbm(v)}</text>`;
   }
   const tStep = narrow ? 8 : 4;
   for (let t = 0; t <= tMax; t += tStep) g += `<text x="${sx(t)}" y="${H - m.b + 18}" text-anchor="middle">${t}</text>`;
   g += `<text x="${W - m.r}" y="${H - 4}" text-anchor="end">time (s)</text>`;
-  g += `<text x="${m.l - 8}" y="${m.t - 2}" text-anchor="end" dy="-2" style="font-size:10px">dBm</text>`;
+  g += `<text x="${m.l - 8}" y="${m.t - 12}" text-anchor="end" style="font-size:10px">dBm</text>`;
 
   // threshold
   g += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(THRESH)}" y2="${sy(THRESH)}" stroke="var(--ink-2)" stroke-width="1.25" stroke-dasharray="2 4"/>`;
-  if (!narrow) g += `<text x="${W - m.r + 6}" y="${sy(THRESH) + 4}" style="fill:var(--ink-2)">bgscan −60</text>`;
+  ends.push({ y: sy(THRESH), text: "bgscan −60", style: "fill:var(--ink-2)" });
 
   // model curves (on run A's positions)
   for (const ap of ["ap1", "ap2"]) {
-    const pts = A.rows.map(s => `${sx(s.t)},${sy(Math.max(Y_MIN, Math.min(Y_MAX, model(ap, s.x))))}`).join(" ");
+    const pts = A.rows.map(s => `${sx(s.t)},${sy(Math.max(Y_MIN, Math.min(yTop, model(ap, s.x))))}`).join(" ");
     g += `<polyline points="${pts}" fill="none" stroke="var(--model)" stroke-width="1.5" stroke-dasharray="${ap === "ap1" ? "6 4" : "1.5 3"}"/>`;
-    if (!narrow) {
-      const last = A.rows[A.rows.length - 1];
-      g += `<text x="${W - m.r + 6}" y="${sy(Math.max(Y_MIN, Math.min(Y_MAX, model(ap, last.x)))) + 4}">${ap} model</text>`;
-    }
+    const last = A.rows[A.rows.length - 1];
+    ends.push({ y: sy(Math.max(Y_MIN, Math.min(yTop, model(ap, last.x)))), text: `${ap} model`,
+                style: "fill:var(--ink-2)" });
   }
 
   // run lines (A under B), broken where no link
@@ -548,11 +551,17 @@ function renderChart() {
       if (s.ap) prev = s.ap;
     }
   }
+  const lastA = [...A.rows].reverse().find(s => s.rssi != null);
+  const lastB = [...B.rows].reverse().find(s => s.rssi != null);
+  if (lastA) ends.push({ y: sy(lastA.rssi), text: "Run A", style: "fill:var(--ink);font-weight:600" });
+  if (lastB) ends.push({ y: sy(lastB.rssi), text: "Run B", style: "fill:var(--ink);font-weight:600" });
   if (!narrow) {
-    const lastA = [...A.rows].reverse().find(s => s.rssi != null);
-    const lastB = [...B.rows].reverse().find(s => s.rssi != null);
-    if (lastA) g += `<text x="${W - m.r + 6}" y="${sy(lastA.rssi) + (lastB && Math.abs(lastB.rssi - lastA.rssi) < 3 ? -4 : 4)}" style="fill:var(--ink)">Run A</text>`;
-    if (lastB) g += `<text x="${W - m.r + 6}" y="${sy(lastB.rssi) + (lastA && Math.abs(lastB.rssi - lastA.rssi) < 3 ? 10 : 4)}" style="fill:var(--ink)">Run B</text>`;
+    // stack labels that would overlap: at least 13 px apart, kept inside the plot
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 13);
+    const over = ends.length ? ends[ends.length - 1].y - (H - m.b) : 0;
+    if (over > 0) ends.forEach(e => { e.y -= over; });
+    for (const e of ends) g += `<text x="${W - m.r + 6}" y="${e.y + 4}" style="${e.style}">${e.text}</text>`;
   }
 
   // cursor layer

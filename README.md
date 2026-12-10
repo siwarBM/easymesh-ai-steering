@@ -49,7 +49,12 @@ ap2 becomes the stronger AP at x = 60 m (t ≈ 15 s). The station switches to ap
 
 ## Roaming dashboard
 
-[`docs/roaming_dashboard.html`](docs/roaming_dashboard.html) is a self-contained page for checking simulation runs second by second. Download it and open it in a browser; no install or server is needed. It contains three runs:
+[`docs/roaming_dashboard.html`](docs/roaming_dashboard.html) is a self-contained page for checking simulation runs second by second. Download it and open it in a browser; no install or server is needed. 
+![Roaming dashboard: run summaries, signal over time and corridor position](docs/img/roaming_overview.png)
+
+*Run 2 (blue) never roams: it stays on ap1 down to −82 dBm. Run 3 (orange) roams to ap2 at t = 19 s, about 4 s after ap2 became the better AP (green band).*
+
+It contains three runs:
 
 | Run | Setup | Result |
 |---|---|---|
@@ -66,6 +71,10 @@ What it shows:
 - **Add a run.** Paste the output of `topology_2ap.py --no-cli` (or open the log file) to compare a new run. Added runs are kept in that browser only.
 
 The roam margin used for the *sticky* verdict is adjustable (default 5 dB, the same as `wpa_supplicant`).
+
+![Second-by-second table around the handover](docs/img/roaming_table.png)
+
+*The handover seen second by second. From t = 15 s ap2 is the better AP, but the station stays on ap1. At t = 17–18 s ap2 is already 8–12 dB stronger (STICKY). Run 3 only switches at t = 19 s, once ap2 is far above the 5 dB roam margin. Those 4 sticky seconds are what the steering model has to remove.*
 
 ## Background
 This project explores integrating AI into the IEEE 1905.1 / Wi-Fi EasyMesh stack, specifically targeting the "sticky client" problem in mesh networks.
