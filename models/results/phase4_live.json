@@ -1,0 +1,99 @@
+{
+  "walks": [
+    "s0101",
+    "s0102",
+    "s0103",
+    "s0104",
+    "s0105"
+  ],
+  "near_window_s": 10,
+  "sticky_db": 5,
+  "low_thr_mbps": 5,
+  "totals": {
+    "baseline": {
+      "thr_mean": 27.58,
+      "thr_near_x": 26.17,
+      "on_weaker_s": 153,
+      "sticky_s": 63,
+      "handovers": 17,
+      "no_link_s": 0,
+      "low_thr_s": 13,
+      "seconds": 1500
+    },
+    "greedy_hold": {
+      "thr_mean": 27.36,
+      "thr_near_x": 24.7,
+      "on_weaker_s": 62,
+      "sticky_s": 6,
+      "handovers": 21,
+      "no_link_s": 0,
+      "low_thr_s": 23,
+      "seconds": 1500
+    },
+    "forest_hold": {
+      "thr_mean": 27.06,
+      "thr_near_x": 23.76,
+      "on_weaker_s": 58,
+      "sticky_s": 9,
+      "handovers": 27,
+      "no_link_s": 0,
+      "low_thr_s": 26,
+      "seconds": 1500
+    }
+  },
+  "per_walk": {
+    "s0101": {
+      "baseline": 31.6,
+      "greedy_hold": 31.39,
+      "forest_hold": 31.02
+    },
+    "s0102": {
+      "baseline": 27.38,
+      "greedy_hold": 27.49,
+      "forest_hold": 27.11
+    },
+    "s0103": {
+      "baseline": 26.04,
+      "greedy_hold": 25.84,
+      "forest_hold": 25.18
+    },
+    "s0104": {
+      "baseline": 32.53,
+      "greedy_hold": 32.39,
+      "forest_hold": 32.41
+    },
+    "s0105": {
+      "baseline": 20.35,
+      "greedy_hold": 19.71,
+      "forest_hold": 19.57
+    }
+  },
+  "timing": {
+    "baseline": {
+      "crossovers": 21,
+      "lag_s_median": 8.0,
+      "lag_s_mean": 5.63,
+      "missed": 2
+    },
+    "greedy_hold": {
+      "crossovers": 21,
+      "lag_s_median": 2.0,
+      "lag_s_mean": 1.52,
+      "missed": 0
+    },
+    "forest_hold": {
+      "crossovers": 21,
+      "lag_s_median": 0.0,
+      "lag_s_mean": -0.67,
+      "missed": 0
+    }
+  },
+  "setup": {
+    "walks": "seeds 101-105 (not in training), 300 s each",
+    "noise_db": 2.0,
+    "hold_s": 2,
+    "dwell_s": 6,
+    "clear_db": 8,
+    "steering": "wpa_cli bssid pin + roam (stands in for an always-accepted 802.11v BTM request)"
+  }
+}

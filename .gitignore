@@ -13,3 +13,6 @@ data/*.iperf
 
 # OS files
 .DS_Store
+
+# Phase 4 trained model (rebuild with models/train_live_model.py)
+models/live/

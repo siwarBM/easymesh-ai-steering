@@ -45,6 +45,29 @@ def load_sessions(data_dir="data"):
     return df.reset_index(drop=True), meta
 
 
+def session_features(s):
+    """Add feature columns to one session's rows (time-ordered). No noise added here.
+
+    Used for training (add_features) and, row by row, by the live controller
+    (simulation/steer_live.py), so both compute features the same way.
+    """
+    s = s.copy()
+    s["gap"] = s["rssi_ap2"] - s["rssi_ap1"]
+    s["gap_d1"] = s["gap"].diff(1).fillna(0)
+    s["gap_d3"] = s["gap"].diff(3).fillna(0)
+    s["gap_ma3"] = s["gap"].rolling(3, min_periods=1).mean()
+    s["on_ap2"] = (s["assoc_ap"] == "ap2").astype(int)
+    s["rssi_link"] = pd.to_numeric(s["rssi_link"], errors="coerce").ffill().fillna(-90)
+    s["tx_bitrate_mbps"] = pd.to_numeric(s["tx_bitrate_mbps"], errors="coerce").ffill().fillna(0)
+    s["clients_gap"] = (pd.to_numeric(s["ap2_clients"], errors="coerce").fillna(0)
+                        - pd.to_numeric(s["ap1_clients"], errors="coerce").fillna(0))
+    thr = pd.to_numeric(s["throughput_mbps"], errors="coerce")
+    s["throughput_prev"] = thr.shift(1).fillna(thr.median()).fillna(0)
+    heading = pd.to_numeric(s["heading_deg"], errors="coerce")
+    s["vx"] = (s["speed_mps"] * np.cos(np.radians(heading))).fillna(0)
+    return s
+
+
 def add_features(df, noise_db=2.0, seed=0, with_motion=False):
     """Return (frame with features and target, feature column list)."""
     rng = np.random.default_rng(seed)
@@ -54,19 +77,7 @@ def add_features(df, noise_db=2.0, seed=0, with_motion=False):
         if noise_db > 0:
             for col in ("rssi_ap1", "rssi_ap2"):
                 s[col] = s[col] + rng.normal(0, noise_db, len(s))
-        s["gap"] = s["rssi_ap2"] - s["rssi_ap1"]
-        s["gap_d1"] = s["gap"].diff(1).fillna(0)
-        s["gap_d3"] = s["gap"].diff(3).fillna(0)
-        s["gap_ma3"] = s["gap"].rolling(3, min_periods=1).mean()
-        s["on_ap2"] = (s["assoc_ap"] == "ap2").astype(int)
-        s["rssi_link"] = pd.to_numeric(s["rssi_link"], errors="coerce").ffill().fillna(-90)
-        s["tx_bitrate_mbps"] = pd.to_numeric(s["tx_bitrate_mbps"], errors="coerce").ffill().fillna(0)
-        s["clients_gap"] = s["ap2_clients"].fillna(0) - s["ap1_clients"].fillna(0)
-        thr = pd.to_numeric(s["throughput_mbps"], errors="coerce")
-        s["throughput_prev"] = thr.shift(1).fillna(thr.median())
-        heading = pd.to_numeric(s["heading_deg"], errors="coerce")
-        s["vx"] = (s["speed_mps"] * np.cos(np.radians(heading))).fillna(0)
-        out.append(s)
+        out.append(session_features(s))
     full = pd.concat(out, ignore_index=True)
     full = full[full[LABEL].isin(["ap1", "ap2"])].reset_index(drop=True)
     full["target"] = (full[LABEL] == "ap2").astype(int)  # 1 = ap2 best in 3 s
