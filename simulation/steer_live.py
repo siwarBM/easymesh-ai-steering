@@ -48,6 +48,7 @@ from features import session_features  # noqa: E402
 from generate_data import (COLUMNS, LABEL_HORIZON, SERVER_IP, TICK, ap_clients,  # noqa: E402
                            build_network, link_info, make_layout, make_path,
                            model_rssi, parse_iperf, position_at, wait_associated)
+from radio import use_margin  # noqa: E402
 from topology_2ap import AP_MACS, MESH_FREQS  # noqa: E402
 
 POLICIES = ("baseline", "greedy_hold", "forest_hold")
@@ -254,12 +255,15 @@ def main():
     parser.add_argument("--model", default=os.path.join(HERE, "..", "models", "live",
                                                         "forest.joblib"))
     parser.add_argument("--out", default="data")
+    parser.add_argument("--margin-db", type=int, default=0,
+                        help="receiver margin in dB (Phase 4b radio, see radio.py)")
     args = parser.parse_args()
     if os.geteuid() != 0:
         sys.exit("Mininet-WiFi needs root: run with sudo (see run_steering.sh).")
     if args.policy == "forest_hold" and not os.path.exists(args.model):
         sys.exit("No model at %s. Run models/train_live_model.py first." % args.model)
     setLogLevel("info")
+    use_margin(args.margin_db)
     run_session(args)
 
 

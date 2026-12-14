@@ -1,0 +1,71 @@
+{
+  "walks": [
+    "s0101",
+    "s0102",
+    "s0103",
+    "s0104",
+    "s0105"
+  ],
+  "near_window_s": 10,
+  "sticky_db": 5,
+  "low_thr_mbps": 5,
+  "totals": {
+    "baseline": {
+      "thr_mean": 25.85,
+      "thr_near_x": 21.06,
+      "on_weaker_s": 153,
+      "sticky_s": 62,
+      "handovers": 19,
+      "no_link_s": 0,
+      "low_thr_s": 16,
+      "seconds": 1500
+    },
+    "greedy_hold": {
+      "thr_mean": 26.24,
+      "thr_near_x": 21.57,
+      "on_weaker_s": 62,
+      "sticky_s": 6,
+      "handovers": 21,
+      "no_link_s": 0,
+      "low_thr_s": 29,
+      "seconds": 1500
+    },
+    "forest_hold": {
+      "thr_mean": 26.0,
+      "thr_near_x": 20.93,
+      "on_weaker_s": 64,
+      "sticky_s": 11,
+      "handovers": 29,
+      "no_link_s": 0,
+      "low_thr_s": 33,
+      "seconds": 1500
+    }
+  },
+  "per_walk": {
+    "s0101": {
+      "baseline": 29.46,
+      "greedy_hold": 30.33,
+      "forest_hold": 29.72
+    },
+    "s0102": {
+      "baseline": 24.41,
+      "greedy_hold": 24.84,
+      "forest_hold": 24.55
+    },
+    "s0103": {
+      "baseline": 25.0,
+      "greedy_hold": 25.5,
+      "forest_hold": 25.2
+    },
+    "s0104": {
+      "baseline": 30.92,
+      "greedy_hold": 31.29,
+      "forest_hold": 31.09
+    },
+    "s0105": {
+      "baseline": 19.46,
+      "greedy_hold": 19.26,
+      "forest_hold": 19.42
+    }
+  }
+}
